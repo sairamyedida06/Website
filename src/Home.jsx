@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { STUDIO, cartbo, channels, process, proof, services, titles } from "./data.js";
+import { STUDIO, cartbo, channels, process, proof, services, liveTitles, nextTitles } from "./data.js";
 import { Media, Reveal, PlatformChip } from "./ui.jsx";
 import Team from "./Team.jsx";
 import HeroToy from "./HeroToy.jsx";
@@ -72,16 +72,16 @@ function Hero() {
         </p>
 
         <h1 className="rise mt-6 max-w-5xl" style={{ animationDelay: "120ms" }}>
-          <span className="display-xl block">Two games</span>
-          <span className="display-xl block">in production.</span>
-          <span className="display-xl block text-sun">One platform live.</span>
+          <span className="display-xl block">Four games</span>
+          <span className="display-xl block">out now.</span>
+          <span className="display-xl block text-sun">Play them free.</span>
         </h1>
 
         <p
           className="rise mt-7 max-w-xl text-lg leading-relaxed text-white/75"
           style={{ animationDelay: "240ms" }}
         >
-          We build games for the browser and the Play Store — and{" "}
+          Racing, puzzles and digging for treasure, straight in your browser. We also make{" "}
           <a
             href={cartbo.url}
             className="font-semibold text-white underline decoration-2 underline-offset-4"
@@ -97,7 +97,7 @@ function Hero() {
             href="#games"
             className="rounded-full bg-blue px-7 py-3.5 font-bold text-on-accent transition-transform hover:-translate-y-0.5"
           >
-            See what we're building
+            Play our games
           </a>
           <Link
             to="/pricing"
@@ -203,22 +203,70 @@ function TitleBlock({ game, i }) {
   );
 }
 
+/* A released game: cover that plays its trailer, three shots, one way to play. */
+function LiveCard({ game, i }) {
+  return (
+    <Reveal as="article" delay={(i % 2) * 80} className="flex flex-col">
+      <Media
+        label={`${game.title} trailer`}
+        src={game.trailer}
+        poster={game.art}
+        video
+        playCorner
+        ratio="16/9"
+        color={game.color}
+      />
+      <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+        {game.shots.map((shot, n) => (
+          <Media key={shot} label={`${game.title} screenshot ${n + 1}`} src={shot} ratio="16/9" color={game.color} />
+        ))}
+      </div>
+      <div className="mt-5 flex flex-1 flex-wrap items-start justify-between gap-x-6 gap-y-4">
+        <div className="min-w-0 flex-1 basis-64">
+          <h3 className="font-poster text-4xl font-bold leading-none sm:text-5xl">{game.title}</h3>
+          <p className="mt-2 leading-snug text-ink-soft">{game.tagline}</p>
+          <p className="mt-2 text-sm font-semibold text-ink-soft">{game.genre}</p>
+        </div>
+        <a
+          href={game.link}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Play ${game.title} free on Playgama`}
+          className="shrink-0 rounded-full bg-ink px-6 py-3 font-bold text-on-ink transition-transform hover:-translate-y-0.5"
+        >
+          Play free
+        </a>
+      </div>
+    </Reveal>
+  );
+}
+
 function Slate() {
   return (
     <section id="games" aria-labelledby="games-heading" className="scroll-mt-20 border-t border-ink/8 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead index="01" label="The slate" title="What we're making." color="var(--color-coral)">
-          Everything here is ours — our money, our deadlines, our mistakes. Two are
-          far enough along to talk about but not to name yet.
+        <SectionHead index="01" label="Out now on Playgama" title="Go play something." color="var(--color-coral)">
+          Four of our own games, free in your browser on phone or PC. Nothing to install.
         </SectionHead>
 
         <div className="rule-fade mt-10" />
 
-        <div className="mt-14 space-y-20 sm:space-y-28">
-          {titles.map((game, i) => (
-            <TitleBlock key={game.id} game={game} i={i} />
+        <div className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {liveTitles.map((game, i) => (
+            <LiveCard key={game.id} game={game} i={i} />
           ))}
         </div>
+
+        {nextTitles.length > 0 && (
+          <>
+            <h2 className="display-lg mt-24 sm:mt-32">Next up.</h2>
+            <div className="mt-10 space-y-20 sm:space-y-28">
+              {nextTitles.map((game, i) => (
+                <TitleBlock key={game.id} game={game} i={i} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

@@ -183,7 +183,8 @@ function Footer() {
           <div>
             <Wordmark dark />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">
-              Independent game studio making Roast Racers, Wildkeeper and Cartbo.
+              Independent game studio behind Roast Racers, Cyber Racers, Solarios Match,
+              Belltown Below and Cartbo.
               Founded by {STUDIO.founder} in {STUDIO.location}.
             </p>
           </div>

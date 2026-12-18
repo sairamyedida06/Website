@@ -60,6 +60,7 @@ export function Media({
   poster,
   hint,
   fit = "cover",
+  playCorner = false, // keep the play button off covers with a logo in the middle
   className = "",
 }) {
   const [failed, setFailed] = useState(false);
@@ -105,9 +106,13 @@ export function Media({
                 onError={() => setFailed(true)}
               />
             )}
-            <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/25">
+            <span className={`absolute inset-0 flex transition-colors ${
+              playCorner
+                ? "items-end justify-end p-3 group-hover:bg-black/10 sm:p-4"
+                : "items-center justify-center bg-black/15 group-hover:bg-black/25"
+            }`}>
               <span
-                className="flex h-16 w-16 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110"
+                className="flex h-14 w-14 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110"
                 style={{ background: color }}
               >
                 <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" style={{ fill: "var(--color-on-accent)" }}>

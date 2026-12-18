@@ -157,45 +157,68 @@ export const services = allServices.filter((s) => !s.hidden);
 /* Our own titles — proof we ship, not a catalogue. */
 
 /*
- * The slate. These are the studio's own titles and they carry the site now —
- * with no client work to show, this section is the proof that we ship.
- *
- * Two of them are deliberately unnamed. That reads as a tease rather than a
- * gap, so an unannounced title is a feature of the layout, not a hole in it:
- * `title: null` renders the `placeholder` instead and shows a "name soon" note.
- *
- * To finish a title: set `title`, drop key art at `art`, and delete the
- * `placeholder`. Nothing else needs touching.
+ * The slate. `live: true` titles are out on Playgama and fill the "play now"
+ * grid; everything else shows underneath as the next thing coming.
+ * To launch a title: set `live: true` and `link` to its store page.
  */
 export const allTitles = [
   {
     id: "racing",
+    live: true,
     title: "Roast Racers",
     color: "var(--color-coral)",
-    // Footage is semi-realistic: wet asphalt, real cars, autumn highways —
-    // not the cartoon party racer the old blurb implied. Copy follows the
-    // footage, and keeps the roast, which is a real planned feature.
     tagline: "Out-drive your friends. Never let them forget it.",
-    desc:
-      "A multiplayer racer built in Unity with Photon Fusion — real handling, weather that turns on you, and a roast waiting for whoever finishes last.",
-    tech: ["Unity", "C#", "Photon Fusion"],
-    platforms: ["Play Store", "Web"],
-    art: "/games/racing/keyart.jpg",
+    genre: "3D racing · Online multiplayer",
+    art: "/games/racing/cover.jpg",
     trailer: "/games/racing/trailer.mp4",
     shots: ["/games/racing/shot-1.jpg", "/games/racing/shot-2.jpg", "/games/racing/shot-3.jpg"],
-    status: "In production",
-    link: null,
+    link: "https://playgama.com/game/roast-racers",
+  },
+  {
+    id: "cyber",
+    live: true,
+    title: "Cyber Racers",
+    color: "var(--color-grape)",
+    tagline: "Neon streets, sky tracks, and one wrong turn off the edge.",
+    genre: "Arcade racing",
+    art: "/games/cyber/cover.jpg",
+    trailer: "/games/cyber/trailer.mp4",
+    shots: ["/games/cyber/shot-1.jpg", "/games/cyber/shot-2.jpg", "/games/cyber/shot-3.jpg"],
+    link: "https://playgama.com/sandbox/game/x3q3lukq6w2ie7",
+  },
+  {
+    id: "solarios",
+    live: true,
+    title: "Solarios Match",
+    color: "var(--color-blue)",
+    tagline: "Match-3 in space, where you can spin the whole board.",
+    genre: "2D puzzle",
+    art: "/games/solarios/cover.jpg",
+    trailer: "/games/solarios/trailer.mp4",
+    shots: ["/games/solarios/shot-1.jpg", "/games/solarios/shot-2.jpg", "/games/solarios/shot-3.jpg"],
+    link: "https://playgama.ai/play/dckeqwgdxrjmhy",
+  },
+  {
+    id: "belltown",
+    live: true,
+    title: "Belltown Below",
+    color: "var(--color-sun)",
+    tagline: "Dig deep. Find the lost bell. Bring the town back to life.",
+    genre: "Digging · Town building",
+    art: "/games/belltown/cover.jpg",
+    trailer: "/games/belltown/trailer.mp4",
+    shots: ["/games/belltown/shot-1.jpg", "/games/belltown/shot-2.jpg", "/games/belltown/shot-3.jpg"],
+    link: "https://playgama.ai/play/2m26tsfiqggopg",
   },
   {
     id: "hunting",
-    title: "Wildkeeper",
-    placeholder: null, // named now
+    title: "Wild Hunter",
     color: "var(--color-mint)",
     tagline: "Hunt. Catch. Build your zoo.",
     desc: "Track animals across forest, swamp, plains and snowfields, catch them with bait, nets and a steady hand — then stock the zoo they end up in.",
     tech: ["Unity", "C#"],
     platforms: ["Play Store", "Web"],
-    art: "/games/hunting/keyart.jpg",
+    art: "/games/hunting/cover.jpg",
     trailer: "/games/hunting/trailer.mp4",
     shots: ["/games/hunting/shot-1.jpg", "/games/hunting/shot-2.jpg", "/games/hunting/shot-3.jpg"],
     status: "In production",
@@ -220,6 +243,8 @@ export const allTitles = [
 ];
 
 export const titles = allTitles.filter((t) => !t.hidden);
+export const liveTitles = titles.filter((t) => t.live);
+export const nextTitles = titles.filter((t) => !t.live);
 
 /* --------------------------------- Proof ---------------------------------- */
 

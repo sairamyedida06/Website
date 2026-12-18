@@ -295,6 +295,9 @@ body {
 
 .hero-cinematic {
   position: relative;
+  /* Slide up behind the sticky header (65px tall), or its see-through state
+     shows a strip of bare page instead of the art. */
+  margin-top: -66px;
   isolation: isolate;
   min-height: min(90vh, 820px);
   display: flex;
